@@ -15,14 +15,12 @@ An interactive web application to help you study for the HashiCorp Certified: Te
 
 ## Setup
 
-1. Install dependencies:
-```bash
-pip install streamlit
-```
+From the repository root, with [mise](https://mise.jdx.dev/) and [uv](https://docs.astral.sh/uv/):
 
-2. Run the Streamlit app:
 ```bash
-streamlit run app.py
+mise install
+uv sync
+mise run terraform
 ```
 
 The app will automatically open in your browser at `http://localhost:8501`

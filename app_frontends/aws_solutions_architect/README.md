@@ -15,14 +15,12 @@ An interactive web application to help you study for the AWS Certified Solutions
 
 ## Setup
 
-1. Install dependencies:
-```bash
-pip install -r requirements.txt
-```
+From the repository root, with [mise](https://mise.jdx.dev/) and [uv](https://docs.astral.sh/uv/):
 
-2. Run the Streamlit app:
 ```bash
-streamlit run app.py
+mise install
+uv sync
+mise run aws-saa
 ```
 
 The app will automatically open in your browser at `http://localhost:8501`
@@ -39,9 +37,8 @@ The app will automatically open in your browser at `http://localhost:8501`
 ## File Structure
 
 ```
-streamlit_frontend/
+aws_solutions_architect/
 ├── app.py              # Main Streamlit application
-├── requirements.txt     # Python dependencies
 ├── README.md           # This file
 └── bookmark.json       # Auto-generated bookmark file (saves your progress)
 ```

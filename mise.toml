@@ -1,0 +1,28 @@
+min_version = "2026.7.0"
+
+[tools]
+python = "3.13"
+uv = "0.13"
+
+# Point uv at the Python mise installed, and activate the uv-managed .venv.
+[env]
+UV_PYTHON = { value = "{{ tools.python.path }}", tools = true }
+
+[settings]
+python.uv_venv_auto = "create|source"
+
+[tasks.dp-700]
+description = "Run the DP-700 Streamlit study app"
+run = "uv run streamlit run app_frontends/dp_700/app.py"
+
+[tasks.aws-saa]
+description = "Run the AWS SAA-C03 Streamlit study app"
+run = "uv run streamlit run app_frontends/aws_solutions_architect/app.py"
+
+[tasks.databricks]
+description = "Run the Databricks Data Engineer Associate Streamlit study app"
+run = "uv run streamlit run app_frontends/databricks_data_engineer/app.py"
+
+[tasks.terraform]
+description = "Run the Terraform Associate Streamlit study app"
+run = "uv run streamlit run app_frontends/terraform_associate/app.py"

@@ -18,7 +18,15 @@ This repository hosts **easily accessible cached data** from the [ExamTopics](ht
   - Explanations
   - Metadata like question ID, votes, tags (if available)
 
-> Note: This repo currently only provides **raw JSON**. There is **no frontend** or web interface.
+Streamlit study apps in `app_frontends/` read this JSON for one exam each. Tool versions are pinned with [mise](https://mise.jdx.dev/), and Python packages are installed with [uv](https://docs.astral.sh/uv/).
+
+```bash
+mise install
+uv sync
+mise run dp-700
+```
+
+Other apps: `mise run aws-saa`, `mise run databricks`, and `mise run terraform`.
 
 ## 🛠 Parsing Tool
 

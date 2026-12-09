@@ -80,6 +80,21 @@ def get_cached_questions() -> List[Dict[str, Any]]:
     """Cached version of load_all_questions."""
     return load_all_questions()
 
+def render_text_with_images(text: str, images: List[str]) -> None:
+    """Show question text, replacing each //IMG// marker with the next image URL."""
+    parts = text.split("//IMG//") if text else [""]
+    remaining = list(images or [])
+
+    for index, part in enumerate(parts):
+        stripped = part.strip()
+        if stripped:
+            st.markdown(stripped)
+        if index < len(parts) - 1 and remaining:
+            st.image(remaining.pop(0), use_container_width=True)
+
+    for url in remaining:
+        st.image(url, use_container_width=True)
+
 def format_question(question: Dict[str, Any], show_answer: bool = False) -> None:
     """Display a formatted question."""
     # Question header
@@ -88,9 +103,11 @@ def format_question(question: Dict[str, Any], show_answer: bool = False) -> None
     
     st.markdown(f"### Question #{q_id} (Topic: {topic})")
     
-    # Question text
-    question_text = question.get('question_text', '')
-    st.markdown(f"**{question_text}**")
+    # Question text, with exhibit images in place of //IMG//
+    render_text_with_images(
+        question.get('question_text', ''),
+        question.get('question_images') or [],
+    )
     
     st.markdown("---")
     
@@ -120,6 +137,12 @@ def format_question(question: Dict[str, Any], show_answer: bool = False) -> None
         
         if community_answers:
             st.markdown(f"**Community Consensus:** {', '.join(community_answers)}")
+
+        answer_images = question.get('answer_images') or []
+        if answer_images:
+            st.markdown("#### Answer exhibit")
+            for url in answer_images:
+                st.image(url, use_container_width=True)
     
     # Discussion/Explanations
     discussion = question.get('discussion', [])
